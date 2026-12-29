@@ -1,18 +1,22 @@
 ---
 show: true
-width: 4
-date: 2028-09-12 00:01:00 +0800
-height: 295px
+date: 2024-08-12
+group: Snapshots
 images:
-- src: assets/images/pics/DSC01859.JPG
-- src: assets/images/pics/DSC01908.JPG
-- src: assets/images/pics/DSC01911.JPG
-- src: assets/images/pics/DSC02319.JPG
-- src: assets/images/pics/DSC02407.JPG
-- src: assets/images/pics/DSC02755.JPG
-- src: assets/images/pics/DSC03080.JPG
-- src: assets/images/pics/DSC03191.JPG
-
+  - src: assets/images/pics/DSC01859.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC01908.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC01911.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC02319.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC02407.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC02755.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC03080.JPG
+    caption: "Snapshots Collection"
+  - src: assets/images/pics/DSC03191.JPG
+    caption: "Snapshots Collection"
 ---
-
-{% include widgets/carousel.html id=page.id images=page.images height=page.height %}

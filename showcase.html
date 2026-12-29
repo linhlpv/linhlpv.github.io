@@ -1,32 +1,84 @@
 ---
 layout: default
-title : Showcase
+title: Showcase
 navbar_title: Showcase
 container_class: container-xl
 ---
 
-{% assign cards_by_group = site.showcase | sort: "date" | reverse | where: "show", true | group_by_exp: "item", "item.group" %}
+{% assign visible_items = site.showcase | where: "show", true | sort: "date" | reverse %}
+{% assign grouped_items = visible_items | where_exp: "item", "item.group != nil" | group_by_exp: "item", "item.group" %}
 
-{% for group in cards_by_group %}
-<h1>{{ group.name }}</h1>
-<div class="row grid mb-4">
-    <div class="grid-sizer col-1"></div>
-    {% for item in group.items %}
-    {% if item.width >= 6 -%}
-        {%- assign width_sm = 12 -%}
-        {%- assign width_xs = 12 -%}
-    {%- elsif item.width >= 2 -%}
-        {%- assign width_sm = 6 -%}
-        {%- assign width_xs = 6 -%}
-    {%- else -%}
-        {%- assign width_sm = item.width | times: 2 | at_most: 12 -%}
-        {%- assign width_xs = item.width | times: 2 | at_most: 12 -%}
-    {%- endif -%}
-    <div class="p-2 grid-item col-md-{{ item.width | at_most: 12 }} col-sm-{{ width_sm }} col-{{ width_xs }}">
-        <div class="{% if item.class != null %}{{ item.class }}{% else %}card border-0 shadow-sm bg-white{% endif %}">
-            {{ item.content }}
+<div class="card surface-card gallery-hero">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+        <div>
+            <h1 class="h4 mb-2 d-flex align-items-center">
+                <span class="section-icon mr-2"><i class="fas fa-camera-retro"></i></span>
+                <span>Through My Lens</span>
+            </h1>
+            <p class="text-muted mb-0" style="max-width: 680px; font-size: 0.94rem;">
+                Outside of research, I enjoy photography, trail running, cycling, and exploring mountain roads. Here are a few favorite frames from my travels and marathons — click any photo to view in full screen.
+            </p>
         </div>
     </div>
+
+    <div class="gallery-filter-bar" role="tablist" aria-label="Filter photos by collection">
+        <button type="button" class="gallery-filter-btn is-active js-gallery-filter" data-group="all">
+            All Photos
+        </button>
+        {% for grp in grouped_items %}
+        <button type="button" class="gallery-filter-btn js-gallery-filter" data-group="{{ grp.name | slugify }}">
+            {{ grp.name }}
+        </button>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="row grid" id="showcase-gallery-grid">
+    <div class="grid-sizer col-lg-4 col-sm-6 col-12"></div>
+
+    {% for item in visible_items %}
+        {% assign group_label = item.group | default: "Gallery" %}
+        {% assign group_slug = group_label | slugify %}
+        {% assign date_label = item.date | date: "%b %Y" %}
+
+        {% if item.image %}
+        <div class="p-2 grid-item col-lg-4 col-sm-6 col-12 js-gallery-item" data-group="{{ group_slug }}">
+            <div class="gallery-card js-gallery-trigger"
+                 tabindex="0"
+                 role="button"
+                 aria-label="View photo: {{ item.caption | default: group_label | escape }}"
+                 data-src="{{ item.image | relative_url }}"
+                 data-caption="{{ item.caption | default: group_label | escape }} · {{ date_label }}">
+                <img src="{{ item.image | relative_url }}" alt="{{ item.caption | default: group_label | escape }}" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="gallery-card-tag">{{ item.caption | default: group_label }}</span>
+                    <span class="gallery-card-date">{{ date_label }}</span>
+                </div>
+            </div>
+        </div>
+        {% elsif item.images %}
+            {% for pic in item.images %}
+            <div class="p-2 grid-item col-lg-4 col-sm-6 col-12 js-gallery-item" data-group="{{ group_slug }}">
+                <div class="gallery-card js-gallery-trigger"
+                     tabindex="0"
+                     role="button"
+                     aria-label="View photo: {{ pic.caption | default: group_label | escape }}"
+                     data-src="{{ pic.src | relative_url }}"
+                     data-caption="{{ pic.caption | default: group_label | escape }} · {{ date_label }}">
+                    <img src="{{ pic.src | relative_url }}" alt="{{ pic.caption | default: group_label | escape }}" loading="lazy">
+                    <div class="gallery-card-overlay">
+                        <span class="gallery-card-tag">{{ pic.caption | default: group_label }}</span>
+                        <span class="gallery-card-date">{{ date_label }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="p-2 grid-item col-md-{{ item.width | default: 4 | at_most: 12 }} col-sm-6 col-12 js-gallery-item" data-group="{{ group_slug }}">
+            <div class="{% if item.class != null %}{{ item.class }}{% else %}card surface-card{% endif %}">
+                {{ item.content }}
+            </div>
+        </div>
+        {% endif %}
     {% endfor %}
 </div>
-{% endfor %}

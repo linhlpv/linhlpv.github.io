@@ -1,17 +1,19 @@
-<footer class="footer border-top py-2 mt-5 bg-white small">
+<footer class="site-footer mt-5">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <div class="row my-3">
-            <div class="col-6">
-                <div class="text-muted">
-                    <i>Last updated: {{ "now" | date: "%b %Y" }}</i>
-                </div>
+        <div class="row py-4 align-items-center">
+            <div class="col-md-6 text-center text-md-left mb-2 mb-md-0">
+                <span class="footer-meta">
+                    <i class="far fa-clock mr-1"></i> Last updated: {{ "now" | date: "%b %Y" }} · {{ site.data.profile.primary_name }}
+                </span>
             </div>
-            <div class="col-6">
-                <div class="text-right text-muted">
+            <div class="col-md-6 text-center text-md-right">
+                <div class="footer-credit">
                     {{ site.data.display.footer_text }}
                 </div>
             </div>
         </div>
     </div>
-    <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=2EAZTOk6tWoXo6lACmOAYZb1rohLZ4gjusszVq5QQ4k'></script>
+    <div class="d-none">
+        <script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=2EAZTOk6tWoXo6lACmOAYZb1rohLZ4gjusszVq5QQ4k"></script>
+    </div>
 </footer>

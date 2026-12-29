@@ -1,30 +1,23 @@
-<style>
-    .pub-link {
-        color: #98A8F8;
-    }
-    
-    .view-all-link {
-        color: #98A8F8;
-    }
-    
-    .custom-radius {
-        border-radius: 15px;
-    }
-    </style>
-    
-
- 
-<div class="my-3 p-0 bg-white shadow-sm custom-radius">
-    <div class="card-body">
-        <div class="d-flex align-items-center">
-            <h5 class="mb-0">Misc</h5>
+{% if site.data.profile.services %}
+<div class="card surface-card my-3">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="section-icon"><i class="fas fa-users-cog"></i></span>
+            <span>Academic Service</span>
+        </h2>
+    </div>
+    <div class="card-body px-4 py-3">
+        {% for svc in site.data.profile.services %}
+        <div class="award-item">
+            <div class="award-title">
+                {% if svc.role %}
+                <span><strong>{{ svc.role }}:</strong> {{ svc.details }}</span>
+                {% else %}
+                <span>{{ svc }}</span>
+                {% endif %}
+            </div>
         </div>
-        <div class="d-flex align-items-center">
-            <h6 class="mb-0">Services</h5>
-        </div>
-        <p class="card-text">
-            Reviews: TMLR (2025, 2026), RLC (2025, 2026), ECML(2025), ACML(2025), EWRL (2025). 
-        </p>
+        {% endfor %}
     </div>
 </div>
- 
+{% endif %}

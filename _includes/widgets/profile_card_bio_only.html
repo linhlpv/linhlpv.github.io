@@ -1,41 +1,31 @@
-<style>
-  a.follow_href {
-  color: #6096B4;
-}
+<div class="card surface-card mb-3">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="section-icon"><i class="fas fa-compass"></i></span>
+            <span>About Me</span>
+        </h2>
+        <img src="{{ '/assets/images/badges/cat_1.jpg' | relative_url }}" alt="Cat companion" class="about-cat-badge" data-toggle="tooltip" title="Meow!">
+    </div>
+    <div class="card-body p-4">
+        <div class="text-profile-bio" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
+            {{ site.data.profile.short_bio }}
+        </div>
 
-a.location_href {
-  color: #6096B4;
-  text-decoration: none; 
-}
+        {% if site.data.profile.research_interests %}
+        <div class="research-chips" aria-label="Research interests">
+            <span class="research-chips-label"><i class="fas fa-terminal mr-1"></i> Focus:</span>
+            {% for topic in site.data.profile.research_interests %}
+            <span class="research-chip">{{ topic }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
 
-.custom-radius {
-    border-radius: 15px;
-}
-</style>
-
-<div class="mt-3 d-md-none"></div>
-<div class="row">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white custom-radius">
-            <div class="card-body p-4">
-                <div class="row px-3 pt-3">
-                    <div class="col h3 d-flex align-items-center">
-                        About Me
-                        <img src="{{ '/assets/images/badges/cat_1.jpg' | relative_url }}" alt="Cat" style="height: 56px; margin-left: 10px; vertical-align: middle;">
-                    </div>
-                </div>
-                <div class="row p-3">
-                    <div class="col">
-                        <div class="text-profile-bio mt-0" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
-                            {{ site.data.profile.short_bio }}
-                        </div>
-                        {% if site.data.profile.cv_link %}
-                            <a class="follow_href" target="_blank" href="{{ site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> Curriculum Vitae</a> <br/>
-                        {% endif %}
-                    </div>
-        
-                </div>
-            </div>
-        </div>        
+        {% if site.data.profile.cv_link %}
+        <div class="mt-3">
+            <a class="pub-pill" target="_blank" rel="noopener noreferrer" href="{{ site.data.profile.cv_link | relative_url }}">
+                <i class="fas fa-file-pdf"></i> Curriculum Vitae
+            </a>
+        </div>
+        {% endif %}
     </div>
 </div>

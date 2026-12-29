@@ -1,32 +1,68 @@
 ---
 layout: default
-title : Publications
+title: Publications
 navbar_title: Publications
 body_attr: >-
-  data-spy="scroll" data-target="#navbar-year" data-offset="100"
+  data-spy="scroll" data-target="#navbar-year" data-offset="110"
 ---
 
-{% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+{% assign all_pubs = site.publications | sort: "date" | reverse %}
+{% assign total_pubs = all_pubs | size %}
+{% assign pubs_by_year = all_pubs | group_by_exp: "item", "item.date | date: '%Y'" %}
+
+<div class="card surface-card mb-4">
+    <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+        <div class="mb-3 mb-md-0">
+            <h1 class="h4 mb-1 d-flex align-items-center">
+                <span class="section-icon mr-2"><i class="fas fa-book-open"></i></span>
+                <span>Publications</span>
+            </h1>
+            <p class="text-muted small mb-0">
+                Peer-reviewed conference &amp; journal papers in Reinforcement Learning and World Models.
+                {% if site.data.profile.gscholar %}
+                <a href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}" target="_blank" rel="noopener noreferrer" class="ml-1">
+                    Google Scholar <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                </a>
+                {% endif %}
+            </p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center" style="gap: 0.5rem;">
+            <button type="button" class="btn-subtle-toggle js-pub-filter is-active" data-filter="all">
+                All ({{ total_pubs }})
+            </button>
+            <button type="button" class="btn-subtle-toggle js-pub-filter" data-filter="selected">
+                <i class="fas fa-star mr-1" style="color: var(--accent-amber);"></i> Selected
+            </button>
+            <button type="button" class="btn-subtle-toggle js-expand-all-abstracts" data-expanded="false">
+                <i class="fas fa-align-left mr-1"></i> Expand abstracts
+            </button>
+        </div>
+    </div>
+</div>
 
 <div class="row">
     <div class="col-12 col-lg-10">
         {% for year in pubs_by_year %}
         {% assign num_papers = year.items | size %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in year.items %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
-        </div>
+        <section class="mb-4 js-pub-year-section" id="year-{{ year.name }}">
+            <h2 class="pub-year-heading">
+                <span>{{ year.name }}</span>
+                <span class="pub-year-count">{{ num_papers }} {% if num_papers == 1 %}paper{% else %}papers{% endif %}</span>
+            </h2>
+            <div class="card surface-card overflow-hidden">
+                {% for item in year.items %}
+                    {% include widgets/publication_item.html item=item %}
+                {% endfor %}
+            </div>
+        </section>
         {% endfor %}
     </div>
 
     <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 90px;">
             {% for year in pubs_by_year %}
             <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
             {% endfor %}
         </div>
     </div>
-
 </div>

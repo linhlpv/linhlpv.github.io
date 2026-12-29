@@ -1,16 +1,27 @@
-<nav class="navbar navbar-expand-sm navbar-light bg-light fixed-top mb-5 shadow-sm">
+<nav class="navbar navbar-expand-sm fixed-top site-navbar">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <span class="nav-link terminal-text" style="font-weight: bold; color:black black">{{site.data.profile.primary_name | replace: ' ', ' ' }}<span style="color: black">:</span><span style="color: #049bed">~</span><span style="color:  #049bed">$</span> <span style="color:  #049bed">Xin chào! / Hi there! </span><span class="terminal-cursor"></span></span>
-        <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
-        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> Menu
-        </button>
+        <a class="navbar-brand terminal-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.primary_name }} Home">
+            <span class="terminal-dot dot-pine" aria-hidden="true"></span>
+            <span class="terminal-user">linh@uoft</span><span class="terminal-sep">:</span><span class="terminal-path">~</span><span class="terminal-dollar">$</span>
+            <span class="terminal-greeting">Xin chào! / Hi there!</span>
+            <span class="terminal-cursor" aria-hidden="true"></span>
+        </a>
+
+        <div class="d-flex align-items-center ml-auto order-sm-last">
+            <button id="theme-toggle" class="theme-toggle-btn ml-2" type="button" aria-label="Toggle dark mode" title="Switch Light / Dark theme">
+                <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler ml-2" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
+            <ul class="navbar-nav ml-auto mr-sm-2">
                 {% for item in site.data.navigation.pages %}
                 <li class="nav-item {% if item.name == page.navbar_title %}active{% endif %}">
-                    <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
+                    <a class="nav-link site-nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
                 </li>
                 {% endfor %}
             </ul>

@@ -1,81 +1,85 @@
 primary_name: "Linh Le"
 secondary_name: ""
-navbar_name: ""
+navbar_name: "Linh Le"
 
 positions:
 - name: Postdoctoral Researcher
-- name: D3M Lab, UofT
-# - name: A2I2, Deakin University
-  logo: /assets/images/badges/uoft.ico  # Logo is optional
-
+  is_role: true
+- name: D3M Lab, University of Toronto
+  logo: /assets/images/badges/Utoronto_coa.svg
 
 email: "lephamvanlinh@gmail.com"
-# cv_link: link-to-your-cv-file
-gscholar: WgFqs3oAAAAJ  # This is an example, replace it with your own Google Scholar ID
+# cv_link: /assets/cv.pdf
+gscholar: WgFqs3oAAAAJ
 github: linhlpv
-twitter: linhlpv  # Do not include the '@' symbol
+twitter: linhlpv
 # wechat_qrcode: /assets/images/etc/wechat.jpg
 # wechat_prompt: >-
 #   Please tell me your <strong>name</strong> and <strong>affiliation</strong> (current or past) when adding my wechat. Thanks!
 # linkedin: your-linked-in-id
 # orcid: 0000-0000-0000-0000
 
+research_interests:
+- Reinforcement Learning
+- World Models
+- Sequential Decision Making
+
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    Hi, my name is Linh. I'm a postdoctoral researcher at UofT, advised by <a href="https://scholar.google.com/citations?user=kB8UPNIAAAAJ"> Prof. Scott Sanner</a>. Before joining UofT, I received my PhD in Computer Science from A2I2, Deakin University, my BSc. Hons in Information Technology from the University of Engineering and Technology, Vietnam National University, Hanoi. In the past, I was fortunate to be supervised by <a href="https://scholar.google.com/citations?user=bXeL2t8AAAAJ&hl=en"> Prof. Sunil Gupta</a>, <a href="https://scholar.google.com/citations?user=um-FS-gAAAAJ&hl=en"> Dr. Hung The Tran</a>, <a href="https://scholar.google.com/citations?user=q2HbxngAAAAJ&hl=en"> Dr. Hung Le</a> and <a href="https://scholar.google.com/citations?user=tnDavuYAAAAJ&hl=en"> Dr. Quoc Long Tran</a>.
+    Hi, my name is Linh. I am a Postdoctoral Researcher at the <a href="https://d3m.mie.utoronto.ca/" target="_blank" rel="noopener noreferrer">D3M Lab</a>, University of Toronto, advised by <a href="https://scholar.google.com/citations?user=kB8UPNIAAAAJ" target="_blank" rel="noopener noreferrer">Prof. Scott Sanner</a>, and a Faculty Affiliate Researcher at the <a href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer">Vector Institute</a>. Before joining UofT, I received my Ph.D. in Computer Science from A2I2, Deakin University, and my B.Sc. (Hons.) in Computer Science from the University of Engineering and Technology, Vietnam National University, Hanoi. Previously, I was fortunate to be supervised by <a href="https://scholar.google.com/citations?user=bXeL2t8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Sunil Gupta</a>, <a href="https://scholar.google.com/citations?user=um-FS-gAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Hung The Tran</a>, <a href="https://scholar.google.com/citations?user=q2HbxngAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Hung Le</a>, and <a href="https://scholar.google.com/citations?user=tnDavuYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Quoc Long Tran</a>.
   </p>
   <p>
-    My research interests center on Machine Learning, with a current focus on Reinforcement Learning and World Models. I am particularly interested in exploring how to effectively learn world models from high-dimensional data and leverage them for decision-making in complex environments. My work aims to contribute to the development of more efficient and robust algorithms for decision-making in real-world scenarios, where uncertainty and complexity are prevalent. 
+    My research interests center on Machine Learning, with a current focus on <strong>Reinforcement Learning</strong> and <strong>World Models</strong>. I am particularly interested in exploring how to effectively learn world models from high-dimensional data and leverage them for sequential decision-making in complex environments. My work aims to develop more sample-efficient and robust algorithms for real-world decision-making under uncertainty and dynamics shift.
   </p>
-
   <p>
-    I'm always open to discussions and collaborations. Please feel free to reach out via email if you have a potential opportunity in mind, are interested in collaborating, or would just like to chat about research. 
+    I am always open to discussions and collaborations. Please feel free to reach out via email if you have a potential opportunity in mind, are interested in collaborating, or would just like to chat about research.
   </p>
-
   <p>
-    Outside of research, I enjoy coding and building things. In my spare time, I love reading books, listening to music, taking photos, running (both road and trails marathon), cycling, and hiking. I'm also learning to play (classic) guitar. 
+    Outside of research, I enjoy coding and building things. In my spare time, I love reading books, listening to music, taking photos, running (both road and trail marathons), cycling, and hiking. I am also learning to play classical guitar.
   </p>
-  
 
 portrait_url: /assets/images/photos/ams.jpg
 portrait_caption: >-
   Photo by Phi Nguyen and Dinh Tuan Nguyen in Amsterdam.
 
-education:
-- name: A2I2, Deakin University
-  logo: /assets/images/badges/a2i2_logo_old.png
-  position: >- 
-    Deakin Applied Artificial Intelligence Initiative <br/>
-    Ph.D. Candidate
-  date: Aug. 2022 - Feb. 2026
-- name: University of Engineering and Technology, Vietnam National University, Hanoi
-  logo: /assets/images/badges/uet.png
-  position: B.S. in Computer Science (Honor Program)
-  date: Sep. 2016 - Jul. 2020
-
-
-
-awards:
-- name: Deakin University Postgraduate Research Scholarship for PhD candidature.
-  date: 2022
-- name: Certificate of merit awarded by the VNU University of Engineering and Technology for Outstanding student of the entire course.
-  date: 2020
-- name: 1st Place in Digital Race FPT (Autonomous car competition) 2019, round UET.
-  date: 2019
-
 experience:
-- name: VNU University of Engineering and Technology 
+- name: D3M Lab, University of Toronto
+  logo: /assets/images/badges/Utoronto_coa.svg
+  position: >-
+    Postdoctoral Researcher · Advised by Prof. Scott Sanner
+  date: 2026 - Present
+- name: VNU University of Engineering and Technology
   logo: /assets/images/badges/uet.png
-  position:  >- 
-    Teaching assistant for the Computer science courses: Introduction to Informatics, Advanced Programming, Data Structures and Algorithms, Image Processing.
+  position: >-
+    Teaching Assistant for Computer Science courses: Introduction to Informatics, Advanced Programming, Data Structures and Algorithms, Image Processing.
   date: Sep. 2020 - Jul. 2022
 - name: UET AILab, Vietnam National University
   logo: /assets/images/badges/uet.png
-  # logo2: /assets/images/badges/logo-vlg-text.png
-  position:  >- 
-    Research about Medical Image Translation.
+  position: >-
+    Research Assistant · Medical Image Translation.
   date: Sep. 2020 - Jul. 2022
 
+education:
+- name: A2I2, Deakin University
+  logo: /assets/images/badges/a2i2_logo_old.png
+  position: >-
+    Applied Artificial Intelligence Institute (A2I2)<br/>
+    Ph.D. in Computer Science
+  date: Aug. 2022 - May 2026
+- name: University of Engineering and Technology, Vietnam National University, Hanoi
+  logo: /assets/images/badges/uet.png
+  position: B.S. in Computer Science (Honors Program)
+  date: Sep. 2016 - Jul. 2020
+
+awards:
+- name: Deakin University Postgraduate Research Scholarship (DUPRS) for Ph.D. candidature.
+  date: 2022
+- name: Certificate of Merit awarded by VNU University of Engineering and Technology for Outstanding Student of the Entire Course.
+  date: 2020
+- name: 1st Place in FPT Digital Race (Autonomous Car Competition), UET Round.
+  date: 2019
+
 services:
-- Reviews: TMLR (2025, 2026), RLC (2025, 2026), ECML(2025), ACML(2025), EWRL (2025, 2026).
+- role: Reviewer
+  details: "ICLR, AAMAS, TMLR, RLC, EWRL, ECML-PKDD, ACML."

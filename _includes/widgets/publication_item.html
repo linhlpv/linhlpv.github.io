@@ -1,114 +1,114 @@
 {% assign item = include.item %}
-{% assign project_link = nil %}
+{% assign primary_link = nil %}
 {% for link in item.links %}
-  {% if link[0] == "Project" %}
-    {% assign project_link = link[1].url | default: link[1] %}
-  {% endif %}
+    {% assign label_down = link[0] | downcase %}
+    {% if label_down == "project" %}
+        {% assign primary_link = link[1].url | default: link[1] %}
+    {% elsif primary_link == nil and label_down == "pdf" %}
+        {% assign primary_link = link[1].url | default: link[1] %}
+    {% endif %}
 {% endfor %}
-<style>
-    a.item_link {
-    color: #748E63;
-  }
-  
-  .publication-cover {
-    object-fit: contain;
-    max-width: 100%;
-    max-height: 200px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-  .selected-publication {
-    background-color: #D2E9E9;
-  }
-  
-  .pub-badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background-color: #78B9B5;
-    color: white;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.7em;
-    font-weight: bold;
-    z-index: 10;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  }
-  
-  .publication-container {
-    position: relative;
-  }
-  
-</style>
 
-
-<div class="d-none d-md-block">
-    <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if item.selected and page.path contains 'publications' %}selected-publication{% endif %}">
-        <div class="col-md-4 col-xl-3 mb-md-0 p-md-3 d-flex align-items-start publication-container">
-            {%- if item.cover -%}
-            <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy publication-cover rounded-sm" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
-            {%- else -%}
-            <svg class="bubble-visual-hash lazy w-100 rounded-sm" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
-            {%- endif -%}
-            {%- if item.pub_ab -%}
-            <div class="pub-badge">{{ item.pub_ab }}</div>
-            {%- endif -%}
-        </div>
-        <div class="col-md-8 col-xl-9 p-3 pl-md-0">
-            <h5 class="mt-0 mb-0 font-weight-normal" style="color: #808D7C;">
-              {% if project_link %}
-                <a href="{{ project_link }}" class="item_link" target="_blank">{{ item.title }}</a>
-              {% else %}
-                {{ item.title }}
-              {% endif %}
-            </h5>
-            <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small ">{{item.pub_pre}}<i><b>{{ item.pub }}</b></i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }}</p>
-            <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-            
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                <a target="_blank" href="{{ link[1] }}" class="item_link">[{{ link[0] }}]</a>
-                {% endif %}
-                {% endfor %}
-            </p>
-
-        </div>
-    </div>
-</div>
-
-<div class="row no-gutters d-md-none {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if include.first %}rounded-top{% endif %} {% if include.last %}rounded-bottom{% endif %} {% if item.cover %}lazy{% endif %} {% if item.selected and page.path contains 'publications' %}selected-publication{% endif %}" data-src="{{ item.cover | relative_url }}">
-    <div class="w-100" style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4 publication-container">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-0 font-weight-normal" style="color: #808D7C;">
-                  {% if project_link %}
-                    <a href="{{ project_link }}" class="item_link" target="_blank">{{ item.title }}</a>
-                  {% else %}
-                    {{ item.title }}
-                  {% endif %}
-                </h5>
-                <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small>{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }}</p>
-                <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-                
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    {% for link in item.links %}
-                    {% if link[1].url %}
-                    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                    {% else %}
-                    <a target="_blank" href="{{ link[1] }}" class="item_link">[{{ link[0] }}]</a>
-                    {% endif %}
-                    {% endfor %}
-                </p>
+<article class="pub-item {% if item.selected and page.path contains 'publications' %}pub-selected-highlight{% endif %}" data-selected="{% if item.selected %}true{% else %}false{% endif %}">
+    <div class="pub-layout">
+        {% if item.cover %}
+        <div class="pub-thumb-col">
+            <div class="pub-thumb-frame js-lightbox-single" data-src="{{ item.cover | relative_url }}" data-caption="{{ item.title | escape }}">
+                <img
+                    data-src="{{ item.cover | relative_url }}"
+                    src="{{ '/assets/images/empty_300x200.png' | relative_url }}"
+                    alt="{{ item.title | escape }}"
+                    class="lazy pub-thumb-img">
             </div>
-            {%- if item.pub_ab -%}
-            <div class="pub-badge">{{ item.pub_ab }}</div>
-            {%- endif -%}
+        </div>
+        {% endif %}
+
+        <div class="pub-body-col">
+            <div class="pub-meta-top">
+                {% if item.pub_ab %}
+                <span class="pub-venue-badge">{{ item.pub_ab }}{% if item.pub_date %} {{ item.pub_date }}{% endif %}</span>
+                {% elsif item.pub_date %}
+                <span class="pub-venue-badge">{{ item.pub_date }}</span>
+                {% endif %}
+
+                {% if item.selected and page.path contains 'publications' %}
+                <span class="pub-selected-badge"><i class="fas fa-star"></i> Selected</span>
+                {% endif %}
+
+                {% if item.pub_last %}
+                <span>{{ item.pub_last }}</span>
+                {% endif %}
+            </div>
+
+            <h3 class="pub-title">
+                {% if primary_link %}
+                <a href="{{ primary_link }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                {% else %}
+                {{ item.title }}
+                {% endif %}
+            </h3>
+
+            <div class="pub-authors">
+                {% include widgets/author_list.html authors=item.authors %}
+            </div>
+
+            {% if item.pub %}
+            <div class="pub-venue-full">
+                {{ item.pub_pre }}<em>{{ item.pub }}</em>{{ item.pub_post }}{% if item.pub_date %}, {{ item.pub_date }}{% endif %}
+            </div>
+            {% endif %}
+
+            <div class="pub-actions">
+                {% if item.abstract %}
+                <button type="button" class="pub-pill js-abstract-toggle" aria-expanded="false">
+                    <i class="fas fa-align-left"></i>
+                    <span>Abstract</span>
+                    <i class="fas fa-chevron-down ml-1" style="font-size: 0.68rem;"></i>
+                </button>
+                {% endif %}
+
+                {% for link in item.links %}
+                    {% assign lbl = link[0] %}
+                    {% assign lbl_low = lbl | downcase %}
+                    {% assign icon_cls = "fas fa-external-link-alt" %}
+                    {% if lbl_low contains "pdf" or lbl_low contains "paper" or lbl_low contains "arxiv" %}
+                        {% assign icon_cls = "far fa-file-pdf" %}
+                    {% elsif lbl_low contains "code" or lbl_low contains "github" %}
+                        {% assign icon_cls = "fab fa-github" %}
+                    {% elsif lbl_low contains "project" or lbl_low contains "page" or lbl_low contains "demo" %}
+                        {% assign icon_cls = "fas fa-globe" %}
+                    {% elsif lbl_low contains "slide" %}
+                        {% assign icon_cls = "far fa-file-powerpoint" %}
+                    {% elsif lbl_low contains "video" or lbl_low contains "talk" %}
+                        {% assign icon_cls = "fas fa-play-circle" %}
+                    {% endif %}
+
+                    {% if link[1].url %}
+                    <a class="pub-pill" target="{{ link[1]['target'] | default: '_blank' }}" rel="noopener noreferrer" href="{{ link[1]['url'] }}">
+                        <i class="{{ icon_cls }}"></i>
+                        <span>{{ lbl }}</span>
+                    </a>
+                    {% else %}
+                    <a class="pub-pill" target="_blank" rel="noopener noreferrer" href="{{ link[1] }}">
+                        <i class="{{ icon_cls }}"></i>
+                        <span>{{ lbl }}</span>
+                    </a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if item.semantic_scholar_id %}
+                <span class="pub-pill" data-semantic-scholar-id="{{ item.semantic_scholar_id }}">
+                    <i class="fas fa-quote-right"></i>
+                    <span class="citation-count">Citations</span>
+                </span>
+                {% endif %}
+            </div>
+
+            {% if item.abstract %}
+            <div class="pub-abstract-drawer">
+                {{ item.abstract }}
+            </div>
+            {% endif %}
         </div>
     </div>
-
-</div>
+</article>
