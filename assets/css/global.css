@@ -1,33 +1,37 @@
 @charset "utf-8";
 
 /* ==========================================================================
-   Ochre & Bronze Design System (Mệnh Thổ — Light + Dark Mode)
+   UofT Academic Navy & Modern Teal Design System (Light + Dark Mode)
    ========================================================================== */
 :root {
-    --bg-page: #FAF8F4;
+    --bg-page: #F6F8FB;
     --bg-surface: #FFFFFF;
-    --bg-surface-subtle: #F3EFE6;
-    --bg-surface-hover: #EAE4D7;
-    --bg-navbar: rgba(250, 248, 244, 0.86);
+    --bg-surface-subtle: #EEF2F7;
+    --bg-surface-hover: #E2E8F0;
+    --bg-navbar: rgba(246, 248, 251, 0.86);
 
-    --border-subtle: #E6DECF;
-    --border-strong: #D5C7B0;
+    --border-subtle: #DFE6F0;
+    --border-strong: #C5D2E3;
 
-    --text-primary: #231D16;
-    --text-secondary: #4F4438;
-    --text-muted: #7B6D5D;
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
 
-    --accent-primary: #B45309;
-    --accent-primary-hover: #92400E;
-    --accent-soft: #FEF3C7;
-    --accent-border: #F5D08A;
+    --accent-primary: #1E3A6D;
+    --accent-primary-hover: #14284D;
+    --accent-soft: #EBF1FA;
+    --accent-border: #C2D4EE;
 
-    --accent-amber: #9A3412;
-    --accent-amber-soft: #FFEDD5;
-    --accent-amber-border: #FDBA74;
+    --accent-teal: #0F766E;
+    --accent-teal-soft: #E6F6F4;
+    --accent-teal-border: #A7E3DC;
 
-    --shadow-sm-custom: 0 2px 10px rgba(35, 29, 22, 0.045), 0 1px 2px rgba(35, 29, 22, 0.025);
-    --shadow-md-custom: 0 10px 26px rgba(35, 29, 22, 0.09), 0 2px 6px rgba(35, 29, 22, 0.04);
+    --accent-amber: #B4690E;
+    --accent-amber-soft: #FEF4E4;
+    --accent-amber-border: #F4D39E;
+
+    --shadow-sm-custom: 0 2px 10px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.025);
+    --shadow-md-custom: 0 10px 26px rgba(15, 23, 42, 0.085), 0 2px 6px rgba(15, 23, 42, 0.04);
 
     --radius-card: 16px;
     --radius-pill: 999px;
@@ -38,30 +42,34 @@
 }
 
 html[data-theme="dark"] {
-    --bg-page: #15120E;
-    --bg-surface: #1F1B15;
-    --bg-surface-subtle: #2B251D;
-    --bg-surface-hover: #362F25;
-    --bg-navbar: rgba(21, 18, 14, 0.86);
+    --bg-page: #0C111C;
+    --bg-surface: #131B2B;
+    --bg-surface-subtle: #1B263B;
+    --bg-surface-hover: #24324D;
+    --bg-navbar: rgba(12, 17, 28, 0.86);
 
-    --border-subtle: #3A3227;
-    --border-strong: #524636;
+    --border-subtle: #233047;
+    --border-strong: #334666;
 
-    --text-primary: #F5F0E8;
-    --text-secondary: #C9BFAF;
-    --text-muted: #968A79;
+    --text-primary: #EDF2F7;
+    --text-secondary: #B8C4D6;
+    --text-muted: #7F90A8;
 
-    --accent-primary: #F59E0B;
-    --accent-primary-hover: #FBBF24;
-    --accent-soft: rgba(245, 158, 11, 0.15);
-    --accent-border: rgba(245, 158, 11, 0.36);
+    --accent-primary: #6EA4F8;
+    --accent-primary-hover: #93BCFB;
+    --accent-soft: rgba(110, 164, 248, 0.14);
+    --accent-border: rgba(110, 164, 248, 0.34);
 
-    --accent-amber: #FB923C;
-    --accent-amber-soft: rgba(251, 146, 60, 0.15);
-    --accent-amber-border: rgba(251, 146, 60, 0.35);
+    --accent-teal: #2DD4BF;
+    --accent-teal-soft: rgba(45, 212, 191, 0.13);
+    --accent-teal-border: rgba(45, 212, 191, 0.32);
 
-    --shadow-sm-custom: 0 4px 16px rgba(0, 0, 0, 0.32);
-    --shadow-md-custom: 0 12px 30px rgba(0, 0, 0, 0.48);
+    --accent-amber: #F5A623;
+    --accent-amber-soft: rgba(245, 166, 35, 0.15);
+    --accent-amber-border: rgba(245, 166, 35, 0.35);
+
+    --shadow-sm-custom: 0 4px 16px rgba(0, 0, 0, 0.34);
+    --shadow-md-custom: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
 /* ==========================================================================
@@ -203,7 +211,7 @@ hr {
 html[data-theme="dark"] .section-action-link:hover,
 html[data-theme="dark"] .social-icon-btn:hover,
 html[data-theme="dark"] .gallery-filter-btn.is-active {
-    color: #15120E;
+    color: #0C111C;
 }
 
 /* ==========================================================================
@@ -244,7 +252,7 @@ html[data-theme="dark"] .gallery-filter-btn.is-active {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: var(--accent-primary);
+    background-color: var(--accent-teal);
     margin-right: 0.55rem;
     flex-shrink: 0;
 }
@@ -260,12 +268,12 @@ html[data-theme="dark"] .gallery-filter-btn.is-active {
 }
 
 .terminal-path {
-    color: var(--accent-primary);
+    color: var(--accent-teal);
     font-weight: 600;
 }
 
 .terminal-dollar {
-    color: var(--accent-amber);
+    color: var(--accent-primary);
     margin-left: 2px;
     margin-right: 0.45rem;
     font-weight: 600;
@@ -279,7 +287,7 @@ html[data-theme="dark"] .gallery-filter-btn.is-active {
     display: inline-block;
     width: 7px;
     height: 1.05em;
-    background-color: var(--accent-primary);
+    background-color: var(--accent-teal);
     margin-left: 5px;
     vertical-align: -2px;
     border-radius: 1px;
@@ -377,7 +385,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon {
     overflow: hidden;
     margin: 0 auto;
     padding: 4px;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-border));
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-teal));
     box-shadow: var(--shadow-sm-custom);
 }
 
@@ -472,10 +480,6 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon {
     transform: translateY(-2px);
 }
 
-html[data-theme="dark"] .social-icon-btn:hover {
-    color: #111614;
-}
-
 .text-profile-bio {
     font-size: 0.96rem;
     color: var(--text-secondary);
@@ -523,9 +527,9 @@ html[data-theme="dark"] .social-icon-btn:hover {
     gap: 0.35rem;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--accent-primary);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-border);
+    color: var(--accent-teal);
+    background-color: var(--accent-teal-soft);
+    border: 1px solid var(--accent-teal-border);
     padding: 0.26rem 0.72rem;
     border-radius: var(--radius-pill);
 }
@@ -633,11 +637,11 @@ html[data-theme="dark"] .social-icon-btn:hover {
 }
 
 .pub-item:hover {
-    background-color: rgba(180, 83, 9, 0.03);
+    background-color: rgba(30, 58, 109, 0.03);
 }
 
 html[data-theme="dark"] .pub-item:hover {
-    background-color: rgba(245, 158, 11, 0.045);
+    background-color: rgba(110, 164, 248, 0.045);
 }
 
 .pub-item.pub-selected-highlight {
