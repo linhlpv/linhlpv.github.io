@@ -1,7 +1,7 @@
 <div class="card surface-card mb-3">
     <div class="section-header">
         <h2 class="section-title">
-            <span class="section-icon"><i class="fas fa-compass"></i></span>
+            <span class="section-icon"><i class="far fa-user"></i></span>
             <span>About Me</span>
         </h2>
         <img src="{{ '/assets/images/badges/cat_1.jpg' | relative_url }}" alt="Cat companion" class="about-cat-badge" data-toggle="tooltip" title="Meow!">
@@ -13,7 +13,7 @@
 
         {% if site.data.profile.research_interests %}
         <div class="research-chips" aria-label="Research interests">
-            <span class="research-chips-label"><i class="fas fa-terminal mr-1"></i> Focus:</span>
+            <span class="research-chips-label">Focus:</span>
             {% for topic in site.data.profile.research_interests %}
             <span class="research-chip">{{ topic }}</span>
             {% endfor %}

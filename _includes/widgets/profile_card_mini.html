@@ -49,7 +49,7 @@
                 {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
                 {%- endif -%}
                 <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="{{ gscholar_url }}" data-toggle="tooltip" title="Google Scholar" aria-label="Google Scholar">
-                    <i class="fab fa-google-scholar"></i>
+                    <i class="ai ai-google-scholar" style="font-size: 1.18rem;"></i>
                 </a>
                 {% endif %}
 
@@ -73,7 +73,7 @@
 
                 {% if site.data.profile.orcid %}
                 <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="https://orcid.org/{{ site.data.profile.orcid }}" data-toggle="tooltip" title="ORCID" aria-label="ORCID">
-                    <i class="fab fa-orcid"></i>
+                    <i class="ai ai-orcid" style="font-size: 1.15rem;"></i>
                 </a>
                 {% endif %}
 
